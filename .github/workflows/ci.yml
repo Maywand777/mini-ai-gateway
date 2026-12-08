@@ -33,7 +33,9 @@ jobs:
       - name: Build the container
         run: |
           echo "IMAGE=ghcr.io/${GITHUB_REPOSITORY,,}:latest" >> "$GITHUB_ENV"
-          docker build -t "ghcr.io/${GITHUB_REPOSITORY,,}:latest" .
+          # The label links the published image to this repository.
+          docker build -t "ghcr.io/${GITHUB_REPOSITORY,,}:latest" \
+            --label "org.opencontainers.image.source=https://github.com/${GITHUB_REPOSITORY}" .
 
       - name: Smoke test with the real model
         run: |
